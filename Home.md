@@ -1,0 +1,11 @@
+本文提出了一种新颖的同步定位与建图(SLAM)方法，即Attention-SLAM，它通过结合视觉显著性模型(SalNavNet)和传统的单目视觉SLAM来模拟人类的导航模式。大多数SLAM方法在优化过程中将从图像中提取的所有特征视为同等重要。然而，场景中的显著特征点在人类导航过程中具有更显著的影响。因此，我们首先提出了一个称为SalVavNet的视觉显著性模型，其中我们引入了一个相关性模块，并提出了一个自适应指数移动平均(EMA)模块。这些模块减轻了中心偏差，以使SalNavNet生成的显著图能够更多地关注同一显著对象。此外，显著图模拟了人的行为，用于改进SLAM结果。从显著区域提取的特征点在优化过程中具有更大的权重。我们将语义显著性信息添加到Euroc数据集，以生成开源显著性SLAM数据集。综合测试结果证明，在大多数测试案例中，Attention-SLAM在效率、准确性和鲁棒性方面优于Direct Sparse Odometry (DSO)、ORB-SLAM和Salient DSO等基准。
+
+作者的主要贡献如下：
+
+(1) 作者提出了一种新颖的SLAM架构，即Attention-SLAM。该架构使用一种加权BA方法来代替SLAM中的传统BA。它能更有效地减小轨迹误差。通过在导航期间学习人类的注意，显著特征被用于具有高权重的SLAM后端。与基准相比，Attention-SLAM可以用更少的关键帧减少姿态估计的不确定性，并获得更高的精度。
+
+(2) 作者提出了一个名为SalNavNet的视觉显著性模型来预测帧中的显著区域。主要在SalNavNet中引入了一个关联模块，并提出了一个自适应EMA模块。这些模块可以减轻显著性模型的中心偏差，并学习帧之间的相关性信息。通过减轻大多数视觉显著性模型所具有的中心偏差，SalNavNet提取的视觉显著性语义信息可以帮助Attention-SLAM一致地聚焦于相同显著对象的特征点。
+
+(3) 通过应用SalNavNet，作者生成了一个基于EuRoc的开源显著数据集。使用显著性Euroc数据集的评估证明，Attention-SLAM在效率、准确性和鲁棒性方面优于各项基准。
+
+https://mp.weixin.qq.com/s?__biz=MzU1MjY4MTA1MQ==&mid=2247613311&idx=2&sn=38dd33724cd8e5b61e3d51aa05c6f91d&chksm=fbfd104bcc8a995d395236299342beca4a1229ab6473742f21dc3bba3bc4aabbabfc94ef6ef4&mpshare=1&scene=1&srcid=0705oXB5ZEeLojmsKzw7BdXM&sharer_sharetime=1656994135456&sharer_shareid=27659cfc69b2d1e23cce8713b78021ba&version=4.0.8.6027&platform=win#rd
